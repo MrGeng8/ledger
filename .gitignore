@@ -1,0 +1,20 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 签名密钥与口令：绝不提交
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 真机验证截图、旧版备份、构建产物：仅保留在本机
+verification/
+backup/
+dist/
