@@ -3,6 +3,8 @@
 纯 Java + WebView 的个人记账 App：界面是单文件 `index.html`，核心记账功能完全离线运行。
 原生层负责承载 WebView、导入文件选择器、导出 CSV / Excel 到「下载」、跟随系统深浅色，以及可选的百度网盘自动同步；未配置网盘令牌时不会发起网盘请求。
 
+最新 APK 见 [Releases](https://github.com/MrGeng8/ledger/releases)。
+
 ## 目录
 
 ```
@@ -36,7 +38,23 @@ app/src/main/
 
 本次构建把 `compileSdk` 从 34 调到 35（`buildToolsVersion = "35.0.0"`，targetSdk 仍为 34）。
 
-HIG 改版的完整验证记录与截图、历史版本备份及已构建 APK 仅保留在本机，未提交到 Git 仓库。
+HIG 改版已在真机上验证，公开的截图见 [docs/screenshots](docs/screenshots/README.md)。
+完整验证记录和含真实账目的其他截图只保留在本地，未上传。
+
+## 真机截图
+
+以下为 2026-12-22 在 Android 真机（1440×3120）上的 HIG 改版设置页截图。
+为避免透露个人账目，仅收录不含金额和明细的截图。
+
+<p align="center">
+  <img src="docs/screenshots/settings-light.png" alt="设置与备份（浅色）" width="280">
+  <img src="docs/screenshots/settings-bottom-light.png" alt="设置与备份，滚动到底（浅色）" width="280">
+</p>
+
+## 下载 APK
+
+- [GitHub Releases](https://github.com/MrGeng8/ledger/releases) 提供已构建的 APK。
+- 当前版本：v1.8.0（versionCode 13，要求 Android 7.0+）。
 
 ## 修改界面
 
@@ -71,7 +89,7 @@ HIG 改版的完整验证记录与截图、历史版本备份及已构建 APK �
 
 ## 仓库安全
 
-- 不提交：`keystore/`、`keystore.properties`、`local.properties`、`.DS_Store`、构建输出、旧版备份、验证截图。
+- 不提交：`keystore/`、`keystore.properties`、`local.properties`、`.DS_Store`、构建输出、旧版备份、含真实账目的原始验证截图。
 - 需要签名构建时，把 `keystore.properties.example` 复制为 `keystore.properties` 并填写自己的 keystore 路径和口令；该文件已被 `.gitignore` 忽略。
 - 网盘 Access Token / Refresh Token / AppKey / SecretKey 由 App 运行时写入应用私有存储，不属于源码，也不会进入同步快照。
 
